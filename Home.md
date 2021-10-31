@@ -28,7 +28,7 @@ As we saw before, Coded UI requires Visual Studio to be installed, which is a de
 
 FitNesse on the other hand is accessible for testers, using a Wiki to create test cases, but it does not support web-based UI testing. Combine the two and you get the best of both worlds. The only thing you need is a fixture that uses Selenium WebDriver to provide a base set of building blocks for UI testing. 
 
-![Selenium Fixture Architecture](SeleniumFixtureArchitecture.png)
+![Selenium Fixture Architecture](images/SeleniumFixtureArchitecture.png)
 
 The fixture provides building blocks such as:
 * Select a browser to do the test (Chrome, Firefox, Edge, Safari)
