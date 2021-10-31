@@ -49,5 +49,9 @@ It is assumed that you have installed FitNesse according to the [readme](..). We
 
 If you want to use Internet Explorer (or Edge in Internet Explorer mode), Selenium documentation states that it requires all Internet Explorer zones to have the same protection setting (either all Protected Mode on, or all Protected Mode off). If you do not do that, tests with Internet Explorer do not work reliably. That is not an issue with the Selenium Fixture or with Selenium Webdriver, but with the architecture of Internet Explorer.
 
+To be able to run the Selenium Fixture, you will need to set the SLIM port to something else than the default (which is using pipes). The easiest way to do this is setting the `SLIM_PORT` variable in `plugins.properties` 
 
+```
+SLIM_PORT=8475
+```
 
