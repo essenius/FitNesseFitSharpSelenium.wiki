@@ -13,10 +13,10 @@ Good test cases are structured such that they require a minimum of maintenance e
 Here is an example of this layering concept:
 
 Level|Example
---|--
+:--|:--
 Business Rule<br/>|You get free shipping if you buy more than 2 books in your order and you live in Europe
 Workflow|Go to the bookstore<br/>Put two books in the cart<br/>Order using a shipping address in Europe<br/>Verify that you have to pay for shipping<br/>Cancel the order<<br/>Leave the bookstore
-Building Blocks||Go to the bookstore (Setup)<br/>Open browser Google Chrome<br/>Enter URL http://www.mybookstore.com<br/>Wait until the page is loaded<br/>Put two books in the cart<br/>In the text box named search enter `agile testing`<br/>Press the `Go` button<br/>Wait until the page is loaded<br/>Click the first element of the class named `book`<br/>Click the second element of the class named book<br/>Etc.
+Building Blocks|Go to the bookstore (Setup)<br/>Open browser Google Chrome<br/>Enter URL http://www.mybookstore.com<br/>Wait until the page is loaded<br/>Put two books in the cart<br/>In the text box named search enter `agile testing`<br/>Press the `Go` button<br/>Wait until the page is loaded<br/>Click the first element of the class named `book`<br/>Click the second element of the class named book<br/>Etc.
 Technical Steps|Find a control using XPath query `//div[@class=”form”]/button[2]`<br/>Find the bounding rectangle of the control<br/>Move the mouse to a position within the rectangle<br/>Push and release the left mouse button
 
 The sweet spot of many UI automation tools is at the technical steps level. For example, the recording tools in Coded UI records the individual technical steps (sometimes building blocks), but you never explicitly get to the workflows. The same drawback applies to Selenium IDE, a plug-in for Firefox that allows you to record tests. This makes tests that are solely automated by Coded UI or Selenium IDE quite hard and labor intensive to maintain. Furthermore, these kinds of tools are heavily developer focused and are often seen as too technical for testers.
