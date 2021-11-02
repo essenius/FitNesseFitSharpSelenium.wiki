@@ -103,7 +103,7 @@ You can test two or more functions at the same time if they have the same inputs
 ```
 
 Here is an example of how to use the fixture (note that you have to use the Selenium script table beforehand to specify the browser and the page that the JavaScript function is accessible from):
-![JavaScript Fibonacci Demo](images/JavaScriptFibonbacci.png)
+![JavaScript Fibonacci Demo](images/JavaScriptFibonacci.png)
 
 The function names are specified as the names of the output parameters (ending with question mark) in the dynamic table. The input parameters are the function arguments, in the order specified in the table. The names of these input columns are ignored; you just need to ensure that they are unique. As you can see, you can test multiple functions in the same table, assuming they have the same input parameter list. The first column in the table shows that you can also use comment columns – just let the column name start with a hash (`#`). 
 
