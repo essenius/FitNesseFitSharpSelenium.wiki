@@ -60,7 +60,7 @@ The screenshot shows one of the scenarios expanded so you can see how this combi
 
 ![Drag Boxes Demo](images/DragBoxesDemo.png)
 
-# Frames
+## Frames
 Automating tests on pages that use frames is a bit complicated, since frames require you to switch context. This test shows how that works, using a page on quackit.com.
 The page contains a set of frames which you can identify by the different colors. If you are on the parent page, the contents of the child frames won’t be visible. 
 
@@ -147,5 +147,7 @@ We ran this as a script table, but we can run the same fixture as a query table 
 Then we can use the normal query functionality to specify the data that we expect. The next table shows how you can limit the number of rows that you get back: via an extra paramater with the desired number of rows.
 
 Finally, we pop the fixture instance that we pushed, so that we get the context back that we need to close the browser window. 
+
+The screenshot shows the result from where things get interesting:
 
 ![Extract Table Values Demo](images/ExtractTableValuesDemo.png)
