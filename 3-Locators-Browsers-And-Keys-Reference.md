@@ -25,7 +25,7 @@ Additional search methods for mobile/native devices are `AccessibilityId`, `Andr
 The default search method (i.e. if you only use Criterion) is `Trial`.
 
 ## Browsers and drivers
-* Supported browser names are `Chrome`, `Chrome Headless`, `Edge`, `Edge Headless`, `Firefox`, `Firefox Headless`, `IE`, `Safari` (on Macs), `Opera`.
+* Supported browser names are `Chrome`, `Chrome Headless`, `Edge`, `Edge Headless`, `Firefox`, `Firefox Headless`, `IE`, `Internet Explorer`, `Safari` (on Macs), `Opera`.
 * Supported mobile/native drivers are `Android`, `Ipad`, `Iphone`, and `WinApp`. 
 
 ##	Special Keys in the ‘Send Keys To Element’ Function
@@ -33,7 +33,7 @@ The Send Keys To Element function follows the standard Selenium convention. The 
 
 Category|	Keys
 --|--
-Modifier keys|Control = ^, Shift = +, Alt = %
+Modifier keys|Control = `^`, Shift = `+`, Alt = `%`
 Function keys|`{F1}`, `{F2}`, `{F3}` … `{F12}`
 Arrow keys|`{UP}`, `{DOWN}`, `{LEFT}`, `{RIGHT}`, `{PGUP}`, `{PGDN}`, `{HOME}`, `{END}`
 Calculation|`{ADD}`, `{SUBTRACT}`, `{MULTIPLY}`, `{DIVIDE}`, `{ENTER}`. For Enter you can also use `~` 
@@ -49,7 +49,7 @@ Send Keys|Result
 --|--
 `abc+def+ghi`|type in `abcDEFghi`
 `^ac`|Copy the content to the clipboard (i.e. Ctrl-A Ctrl-C)
-`{END}+{LEFT}{LEFT}{LEFT}|+^c`|Copy the last three characters of the content to the clipboard
+`{END}+{LEFT}{LEFT}{LEFT}\|+^c`|Copy the last three characters of the content to the clipboard
 `{{}content{}}`|type in `{content}`
 `Abc{def}ghi}jkl`|type in `Abcdef}ghijkl`
 `{a 5}`|type in `aaaaa`

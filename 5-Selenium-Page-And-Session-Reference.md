@@ -1,4 +1,4 @@
-These are the available page and Session handling functions in the Selenium script fixture:
+These are the available page and session handling functions in the Selenium script fixture:
 
 ## Page Actions
 
@@ -150,7 +150,7 @@ Example(s):|\| Set Exception for Deprecated Functions \| `true` \|
 ||Implicit Wait Seconds
 --|:--
 Description:|Set the number of seconds for implicit wait (0 = disable)
-In: number of seconds	
+In:|number of seconds	
 Example(s):|\| Implicit wait \| `5` \| seconds \|
 
 ||Integrated authentication domain
@@ -169,7 +169,7 @@ Allowed values:|see [element locators](3-Reference-Locators-Browsers-And-Keys)
 
 ||New Browser 
 --|:--
-Description:|Creates a new browser instance and makes it current. Returns an ID. For browser names see [Reference: Locators](3-Reference-Locators-Browsers-And-Keys)
+Description:|Creates a new browser instance and makes it current. Returns an ID. For browser names see [Reference: Browsers](3-Reference-Locators-Browsers-And-Keys)
 In:|browser name
 Out:|the ID of the browser session
 Example(s):|\| `$Id=` \| new browser \| `Chrome Headless` \|
@@ -310,7 +310,7 @@ Example(s):|\| show \| version info \| `extended` \|
 
 ||Wait For New Window Name
 --|:--
-Description:After clicking a link that is known to open a new window, wait for that new window to appear
+Description:|After clicking a link that is known to open a new window, wait for that new window to appear
 In:|-
 Out:|new window handle (to be used for selecting the window)
 Example(s):|\| `$window=` \| Wait For New Window Name \|
