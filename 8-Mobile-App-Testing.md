@@ -6,7 +6,7 @@ First we create one using a Script table to get a reference to it in a symbol. T
 For more information on the values of this map see the [Appium Desired Capabilities](https://appium.io/docs/en/writing-running-appium/caps/) page.
 
 To make the elements we need to interact with easier to recognize in test workflows, we define them as symbols.
-THen is the time to start an Appium session. This assumes that Appium is already up and running and is listening to the indicated port, and that you also have an (emulated) device up an running. We're also increasing the timeout to a minute since Appium interaction can be a bit slow sometimes.THe rest should pretty much be self explanatory.
+Then is the time to start an Appium session. This assumes that Appium is already up and running and is listening to the indicated port, and that you also have an (emulated) device up an running. We're also increasing the timeout to a minute since Appium interaction can be a bit slow sometimes.The rest should pretty much be self explanatory.
 
 Here is an example:
 
@@ -37,7 +37,7 @@ Put the result in a symbol
 !|script               |
 |$capabilities=|content|
 
-Define symbols for elements so they are easier to recognize
+Define variables and symbols for elements so they are easier to recognize. I prefer using symbols to make the source pages easier to read, but both can work. Use variables if you want to concatenate text to a value (see e.g. Calculator).
 
 !define apps {AccessibilityId:Apps}
 !define Calculator {com.android.calculator2:id}
@@ -101,6 +101,88 @@ Go backto the Apps page
 |press keycode|home|
 ```
 
-THis is how things should look when the test runs:
+This is how things should look when the test runs:
 
 ![Appium Test Run](images/AppiumRun.png)
+
+Here is an example with a somewhat newer device: a Pixel 2 running Pie (Android 9). It's dong the same thing: opening the calculator, executing a calculation, going back home, and checking whether calculator is in the recent apps list.
+
+```
+!|scenario       |Wait For Element|element|And Tap|
+|wait for element|@element                        |
+|tap element     |@element                        |
+ 
+!|script:map      |
+|$map=|get fixture|
+
+!|decision:$map                |
+|key              |value       |
+|deviceName       |Pie         |
+|automationName   |UiAutomator2|
+|newCommandTimeout|300         |
+|clearSystemFiles |true        |
+|adbExecTimeout   |30000       |
+
+!|script               |
+|$capabilities=|content|
+
+Define variables and symbols for elements so they are easier to recognize. I prefer using symbols to make the source pages easier to read, but both can work. Use variables if you want to concatenate text to a value (see e.g. Digit).
+
+!define apps {AccessibilityId:Apps}
+!define Calculator {com.android.calculator2:id}
+!define Digit {id:${Calculator}/digit_}
+
+For calculator we take a wildcard since in the apps it's android.widget.TextView and in recent apps it's android.widget.FrameLayout
+
+|script:Selenium                                          |
+|$appslist=  |echo|accessibilityId:Apps list              |
+|$calculator=|echo|xpath://*[@content-desc = 'Calculator']|
+|$browser=   |echo|accessibilityId:Chrome                 |
+|$multiply=  |echo|accessibilityId:multiply               |
+|$equals=    |echo|accessibilityId:equals                 |
+|$formula=   |echo|id:${Calculator}/formula               |
+|$result=    |echo|id:${Calculator}/result                |
+
+Start Appium session. 
+
+!define AppiumServer {!-http://127.0.0.1:4723-!}
+
+!|script                                                                              |
+|set timeout       |60     |seconds                                                   |
+|set remote browser|Android|at address|${AppiumServer}|with capabilities|$capabilities|
+
+Go home, and then scroll down to the Apps page. 
+
+!|script                      |
+|press keycode|home           |
+|element      |$browser|exists|
+|scroll       |down           |
+
+Start the calculator, clear the history, execute a simple calculation (7*8=) and check the answer
+Note that × is not the same as x.
+
+!|script                                                |
+|wait for element and tap|$calculator                   |
+|wait for element and tap|${Digit}7                     |
+|tap element             |$multiply                     |
+|tap element             |${Digit}8                     |
+|check                   |text in element|$formula |7×8 |
+|check                   |text in element|$result  |56  |
+|tap element             |$equals                       |
+|Wait Until Element      |$formula       |Does Not Exist|
+|check                   |text in element|$result  |56  |
+
+Pressing Overview (APP_SWITCH) should take you to recent apps, which should now contain Calculator.
+
+!|script                            |
+|press keycode   |Home              |
+|wait for element|$browser          |
+|press keycode   |KEYCODE_APP_SWITCH|
+|wait for element|$calculator       |
+
+Go back home
+
+!|script           |
+|press keycode|home|
+```
+![Appium Test Run on Pie](images/AppiumRunPie.png)
