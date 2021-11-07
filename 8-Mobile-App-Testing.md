@@ -1,4 +1,4 @@
-The Selenium Fixture also allows you to leverage Appium to do mobile testing. This works because Appium talks the Webdriver protocol. We'll start with using Appium Desktop, which is still widely used.
+The Selenium Fixture also allows you to leverage Appium to do mobile testing. This works because Appium talks the Webdriver protocol. We use Appium Desktop, which is still widely used.
 We also use a fairly old Android emulator that still requires the old automator called UiAutomator1 (which Appium 2 no longer supports).
 
 We will need to configure Appium the right way to do that. Appium uses a Capabilities map to do that. We're building up this map via the Map fixture.
@@ -6,7 +6,7 @@ First we create one using a Script table to get a reference to it in a symbol. T
 For more information on the values of this map see the [Appium Desired Capabilities](https://appium.io/docs/en/writing-running-appium/caps/) page.
 
 To make the elements we need to interact with easier to recognize in test workflows, we define them as symbols or variables.
-Then is the time to start an Appium session. This assumes that Appium is already up and running and is listening to the indicated port, and that you also have an (emulated) device up an running. We're also increasing the timeout to a minute since Appium interaction can be a bit slow sometimes.The rest should pretty much be self explanatory.
+Then is the time to start an Appium session. This assumes that Appium is already up and running and is listening to the indicated port, and that you also have an (emulated) device up an running. Here we use an Xh-DPI 4.65" emulator with an x86 running KitKat 4.4 - API 19. We're also increasing the timeout to a minute since Appium interaction can be a bit slow sometimes.The rest should pretty much be self explanatory.
 
 Here is an example:
 
@@ -106,8 +106,8 @@ This is how things should look when the test runs:
 
 ![Appium Test Run](images/AppiumRun.png)
 
-Here is an example with a somewhat newer device: a Pixel 2 running Pie (Android 9). It's dong the same thing: opening the calculator, executing a calculation, going back home, and checking whether calculator is in the recent apps list.
-Of course Pie behaves a bit differently than KitKat so we need to adapt to that.
+Here is an example with a somewhat newer emulated device: a Pixel 2, x86, running Pie 9.0 - API 28. It's dong the same thing: opening the calculator, executing a calculation, going back home, and checking whether calculator is in the recent apps list.
+Of course Pie behaves a bit differently than KitKat so we need to adapt to that in the test logic.
 
 ```
 !|scenario       |Wait For Element|element|And Tap|
@@ -188,3 +188,5 @@ Go back home
 |press keycode|home|
 ```
 ![Appium Test Run on Pie](images/AppiumRunPie.png)
+
+[Enabling Appium 2 is on the backlog](../issues/6).
