@@ -5,7 +5,7 @@ We will need to configure Appium the right way to do that. Appium uses a Capabil
 First we create one using a Script table to get a reference to it in a symbol. Then we re-use the fixture (via the symbol) in a Decision table to set the values, and then we use the script table again to read the content.
 For more information on the values of this map see the [Appium Desired Capabilities](https://appium.io/docs/en/writing-running-appium/caps/) page.
 
-To make the elements we need to interact with easier to recognize in test workflows, we define them as symbols.
+To make the elements we need to interact with easier to recognize in test workflows, we define them as symbols or variables.
 Then is the time to start an Appium session. This assumes that Appium is already up and running and is listening to the indicated port, and that you also have an (emulated) device up an running. We're also increasing the timeout to a minute since Appium interaction can be a bit slow sometimes.The rest should pretty much be self explanatory.
 
 Here is an example:
@@ -37,10 +37,13 @@ Put the result in a symbol
 !|script               |
 |$capabilities=|content|
 
-Define variables and symbols for elements so they are easier to recognize. I prefer using symbols to make the source pages easier to read, but both can work. Use variables if you want to concatenate text to a value (see e.g. Calculator).
+Define variables and symbols for elements so they are easier to recognize. 
+I prefer using symbols to make the source pages easier to read, but both can work. 
+Use variables if you want to concatenate text to a value (see e.g. Digit).
 
 !define apps {AccessibilityId:Apps}
 !define Calculator {com.android.calculator2:id}
+!define Digit(id:${Calculator}/digit)
 
 |script:Selenium                                                                |
 |$okButton=    |echo|!-ClassName:android.widget.Button-!                        |
@@ -50,13 +53,11 @@ Define variables and symbols for elements so they are easier to recognize. I pre
 |$clearHistory=|echo|XPath://android.widget.TextView[@text = 'Clear history']   |
 |$menu=        |echo|id:${Calculator}/overflow_menu                             |
 |$clear=       |echo|id:${Calculator}/clear                                     |
-|$digit7=      |echo|id:${Calculator}/digit7                                    |
-|$digit8=      |echo|id:${Calculator}/digit8                                    |
 |$multiply=    |echo|accessibilityId:multiply                                   |
 |$equals=      |echo|accessibilityId:equals                                     |
 |$resultBox=   |echo|xpath://android.widget.ViewSwitcher/android.widget.EditText|
 
-Start Appium session. 
+Start Appium session. Use 127.0.0.1 rather than localhost as localhost is much slower
 
 !define AppiumServer {!-http://127.0.0.1:4723-!}
 
@@ -76,12 +77,12 @@ Go to the Apps page and click away the guidance, and go to the home page
 Start the calculator, clear the history, execute a simple calculation (7*8=) and check the answer
 
 !|script                                                            |
-|wait for element and tap|$calculator    |                          |
+|wait for element and tap|$calculator                               |
 |tap element             |$menu                                     |
 |wait for element and tap|$clearHistory                             |
-|wait for element and tap|$digit7                                   |
+|wait for element and tap|${Digit}7                                 |
 |tap element             |$multiply                                 |
-|tap element             |$digit8                                   |
+|tap element             |${Digit}8                                 |
 |check                   |text in element|$resultBox|7multiplied by8|
 |tap element             |$equals                                   |
 |wait for element        |AccessibilityId:56                        |
@@ -106,6 +107,7 @@ This is how things should look when the test runs:
 ![Appium Test Run](images/AppiumRun.png)
 
 Here is an example with a somewhat newer device: a Pixel 2 running Pie (Android 9). It's dong the same thing: opening the calculator, executing a calculation, going back home, and checking whether calculator is in the recent apps list.
+Of course Pie behaves a bit differently than KitKat so we need to adapt to that.
 
 ```
 !|scenario       |Wait For Element|element|And Tap|
@@ -126,7 +128,7 @@ Here is an example with a somewhat newer device: a Pixel 2 running Pie (Android 
 !|script               |
 |$capabilities=|content|
 
-Define variables and symbols for elements so they are easier to recognize. I prefer using symbols to make the source pages easier to read, but both can work. Use variables if you want to concatenate text to a value (see e.g. Digit).
+Define variables and symbols for elements so they are easier to recognize. 
 
 !define apps {AccessibilityId:Apps}
 !define Calculator {com.android.calculator2:id}
@@ -151,7 +153,7 @@ Start Appium session.
 |set timeout       |60     |seconds                                                   |
 |set remote browser|Android|at address|${AppiumServer}|with capabilities|$capabilities|
 
-Go home, and then scroll down to the Apps page. 
+Go home, and then scroll down to the Apps page (which is the same as swiping up). 
 
 !|script                      |
 |press keycode|home           |
