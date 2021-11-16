@@ -7,7 +7,7 @@ These are the available page and session handling functions in the Selenium scri
 Description:|Closes the current browser page. Does not close the browser itself. 
 In:| -
 Out:|whether the close succeeded (true/false)
-Example(s):|\| close page \| 
+Example(s):|`\| close page \|` 
 
 ||Press Key Code
 --|:--
@@ -115,7 +115,7 @@ Example(s):|`\| ensure \| Wait For Page To Load \|`
 Description:|Waits for a certain text to be present (case sensitive search). Case insensitive search
 In:|text to search 
 Out:|whether or not the text was found (true/false)
-Example(s):|`\| wait for text \| I am watching \|`<br/>`| wait for text \| I am watching \| ignoring case \|`
+Example(s):|`\| wait for text \| I am watching \|`<br/>`\| wait for text \| I am watching \| ignoring case \|`
 
 ||Wait Until Page Source Is Larger Than 
 --|:--
@@ -177,16 +177,16 @@ Example(s):|`\| $Id= \| new browser \| Chrome Headless \|`
 ||New Options For|
 --|:--
 Description:|Create a new options object for a browser type
-In:|The browser to thet the options object for
+In:|The browser to create the options object for
 Out:|The options object
-Example(s):|`\|$object=\|New Browser Object For\|Chrome\|`
+Example(s):|`\| $object= \| New Options For \| Chrome \|`
 
 ||New Remote Browser At Address [With Capabilities \| With Options]
 --|:--
 Description:|Specifies that the test will be run at a remote Selenium server. Returns the driver ID. For browser names see [Reference: Locators](3-Reference-Locators-Browsers-And-Keys)
 In:|browser name, remote Selenium URL [, capabilities list or options object]
 Out:|the ID of the browser session
-Example(s):|`\| $Id= \| new browser \| Chrome Headless \| at address \| http://machine:6667 \|`<br/>`\| $Id= \| new browser \| Edge \| at address \| http://machine:6667 \| with options \| $options |`
+Example(s):|`\| $Id= \| new browser \| Chrome Headless \| at address \| http://machine:6667 \|`<br/>`\| $Id= \| new browser \| Edge \| at address \| http://machine:6667 \| with options \| $options \|`
 
 ||Open 
 --|:--
@@ -228,7 +228,7 @@ Example(s):|`\| select window \| $handle \|`
 Description:|Sets the browser to be used for the web tests
 In:|local browser name [, options object]
 Out:| whether or not the operation succeeded (true/false)
-Example(s):|`\| ensure \| set browser \| chrome \| with options | $options |`<br/>`\| ensure \| set browser \| internet explorer \|`
+Example(s):|`\| ensure \| set browser \| chrome \| with options \| $options \|`<br/>`\| ensure \| set browser \| internet explorer \|`
 Note(s):|This command will raise a `StopTestException` in case it was unable to identify the right browser, which will cause FitNesse to stop processing the rest of the test
 
 ||Set Driver
