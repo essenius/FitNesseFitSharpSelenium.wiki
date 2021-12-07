@@ -8,3 +8,21 @@ To make Selenium based tests work, the communication between FitNesse and FitSha
 
 ### Browser driver issues
 The fixture expects that the relevant browser drives have been downloaded and are available in the Path. 
+If the driver can't be found anywhere, that will show as an exception when you try and set the browser:
+![Exception Driver Not Found](images/ExceptionDriverNotFound.png)
+
+Remediation for that is downloading the driver and putting it in a folder that is in the Path.
+
+Another problem can be that the driver and the browser do not have the same version. Then you will see something like this:
+![Exception Version Error](images/ExceptionVersionError.png)
+
+Remediation there is checking the version of the browser, and downloading the version of the browser driver that corresponds to that.
+
+You might also see that the driver cannot be started:
+![Exception Cannot Start Driver](images/ExceptionCannotStartDriver.png)
+
+This is not always completely accurate, as sometimes the driver is started bur Selenium isn't able to connect to it. You can often find out more by looking at the execution log:
+![Log Forbidden 403](images/LogForbidden403.png)
+
+In this case, the most likely cause is a proxy issue. E.g. if you are using a proxy but haven't made an exception for `localhost` and `127.0.0.1`, it's likely you will get this issue.
+
