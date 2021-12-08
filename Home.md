@@ -47,11 +47,12 @@ By combining FitNesse and Selenium this way, you can maintain the workflows in F
 
 It is assumed that you have installed FitNesse according to the [readme](..). We will also install new tools as browser drivers as siblings to the FitNesse folder. If your setup is different, then change folders according to your folder structure. 
 
-If you want to use Internet Explorer (or Edge in Internet Explorer mode), Selenium documentation states that it requires [all Internet Explorer zones to have the same protection setting](A-Internet-Explorer-And-Protected-Mode): either all Protected Mode on, or all Protected Mode off. If you do not do that, tests with Internet Explorer do not work reliably. That is not an issue with the Selenium Fixture or with Selenium Webdriver, but with the architecture of Internet Explorer.
+If you want to use Internet Explorer (or Edge in Internet Explorer mode), Selenium documentation states that it requires [all Internet Explorer zones to have the same protection setting](B-Internet-Explorer-And-Protected-Mode): either all Protected Mode on, or all Protected Mode off. If you do not do that, tests with Internet Explorer do not work reliably. That is not an issue with the Selenium Fixture or with Selenium Webdriver, but with the architecture of Internet Explorer.
 
-To be able to run the Selenium Fixture, you will need to set the SLIM port to something else than the default (which is using pipes). The easiest way to do this is setting the `SLIM_PORT` variable in `plugins.properties` 
+To be able to run the Selenium Fixture, you will need to set the SLIM port to something else than the default (which is using pipes). The easiest way to do this is setting the `SLIM_PORT` variable in `plugins.properties`.
 
 ```
 SLIM_PORT=8475
 ```
 
+If you run into trouble, check out the [Troubleshooting page](../../wiki/A-Troubleshooting) in the Wiki.
