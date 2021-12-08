@@ -7,7 +7,7 @@ Before diving into the specifics of web based testing problems, make sure that t
 To make Selenium based tests work, the communication between FitNesse and FitSharp needs to be based on http ports, and not on pipes. Unfortunately, by default FitNesse uses pipes (indicated with port 1). To change that, set the `SLIM_PORT` variable to a suitable value. A good option is `8475`, but you can take any range that has at least 10 consecutive ports available.
 
 ### Browser driver issues
-The fixture expects that the relevant browser drives have been downloaded and are available in the Path. 
+The fixture expects that the relevant browser drivers have been downloaded and are available in the Path. 
 If the driver can't be found anywhere, that will show as an exception when you try and set the browser:
 ![Exception Driver Not Found](images/ExceptionDriverNotFound.png)
 
