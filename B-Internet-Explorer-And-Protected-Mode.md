@@ -1,4 +1,5 @@
-# Appendix A - Internet Explorer and Protected Mode
+Internet Explorer and Protected Mode
+
 When using Internet Explorer (or Edge in Internet Explorer mode), Selenium requires all Internet Explorer security zones to have the same setting for Protected Mode. The issue behind this workaround cannot be resolved by Selenium; it is due to the way that Internet Explorer handles switching between protected and unprotected modes: it switches processes under the hood, and the browser driver cannot detect that. The only way around it is making sure that such a switch does not occur, and therefore the protected mode settings for all zones need to be the same. 
 
 Unfortunately, this is not always compatible with corporate environments, which tend to lock down these settings to different values. Quite often, the Intranet zone defaults to unprotected, and the Internet zone to protected. The fixture has a function to check whether the protected mode settings are compatible for testing with Internet Explorer. It throws a `StopTestException` (causing the rest of the test not to be executed) if the setting is incorrect. Here is an example:
