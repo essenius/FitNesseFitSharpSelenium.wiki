@@ -55,4 +55,4 @@ To be able to run the Selenium Fixture, you will need to set the SLIM port to so
 SLIM_PORT=8475
 ```
 
-If you run into trouble, check out the [Troubleshooting page](../../wiki/A-Troubleshooting) in the Wiki.
+If you run into trouble, check out the [Troubleshooting page](A-Troubleshooting).
