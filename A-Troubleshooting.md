@@ -1,6 +1,6 @@
 When you do Web testing, there are a lot of moving parts, and Web testing with FitNesse is not different: FitNesse, FitSharp, the fixture, the browser driver and the browser all need to work in harmony to be able to run a test. 
 
-Before diving into the specifics of web based testing problems, make sure that the base setup as in the [FitNesseFitSharpFibonacci](../../FitNesseFitSharpFibonacciDemo) repo works. That ensures that FitNesse and FitSharp have been setup correctly.
+Before diving into the specifics of web based testing problems, make sure that the base setup as in the [FitNesseFitSharpFibonacci](../../FitNesseFitSharpFibonacciDemo) repo works. That ensures that FitNesse and FitSharp have been setup correctly. If you have issues there already, check the [troubleshooting wiki page](../../FitNesseFitSharpFibonacciDemo/wiki/A-Troubleshooting) for that repo.
 
 ## Common causes of issues
 ### Using pipes between FitNesse and FitSharp
