@@ -14,10 +14,10 @@ If this should be the case, then the best course of action is to convince the pr
 These settings are controlled via several key trees in the registry, allowing for policies to overrule individual settings. It will use the first value that it finds, in the following order of evaluation 
 (HKLM = HKEY_LOCAL_MACHINE; HKCU = HKEY_CURRENT_USER):
 
-1.	HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones
-2.	HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones
-3.	HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones
-4.	HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones
+1.	`HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones`
+2.	`HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones`
+3.	`HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones`
+4.	`HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones`
 
 In the Zones key, you will find keys 0 to 4, representing each of the zones. In those keys, you might find a `DWORD` named `2500`. Value `0` means enabled, and `3` means disabled. If the key is not there, Internet Explorer will look at the next value. An example is shown below.
 
