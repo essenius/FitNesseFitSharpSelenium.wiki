@@ -12,7 +12,7 @@ Unfortunately, this is not always compatible with corporate environments, which 
  
 If this should be the case, then the best course of action is to convince the proper authorities in your company that switching on Protected Mode on for the Intranet and Trusted zones (the ones that are most likely to be off) makes the setup more secure, so that shouldn’t be a concern.
 These settings are controlled via several key trees in the registry, allowing for policies to overrule individual settings. It will use the first value that it finds, in the following order of evaluation 
-(HKLM = HKEY_LOCAL_MACHINE; HKCU = HKEY_CURRENT_USER):
+(`HKLM` = `HKEY_LOCAL_MACHINE`; `HKCU` = `HKEY_CURRENT_USER`):
 
 1.	`HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones`
 2.	`HKCU\\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Zones`
