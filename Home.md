@@ -56,3 +56,5 @@ SLIM_PORT=8475
 ```
 
 If you run into trouble, check out the [Troubleshooting page](A-Troubleshooting).
+
+[Acceptance Testing Wiki](../../AcceptanceTesting/wiki)
