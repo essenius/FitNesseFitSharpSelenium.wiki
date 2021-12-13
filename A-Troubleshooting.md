@@ -10,6 +10,7 @@ To make Selenium based tests work, the communication between FitNesse and FitSha
 The fixture expects that the relevant browser drivers have been downloaded and are available in the Path. 
 If the driver can't be found anywhere, that will show as an exception when you try and set the browser:
 ![Exception Driver Not Found](images/ExceptionDriverNotFound.png)
+The important part of this error message is the last line: `The chromedriver.exe file does not exist in the current directory or in a directory on the PATH environment variable.`
 
 Remediation for that is downloading the driver and putting it in a folder that is in the Path.
 
