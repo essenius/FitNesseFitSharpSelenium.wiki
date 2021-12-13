@@ -25,7 +25,7 @@ Remediation there is checking the version of the browser, and downloading the ve
 You might also see that the driver cannot be started:
 ![Exception Cannot Start Driver](images/ExceptionCannotStartDriver.png)
 
-This message is not always completely accurate, as sometimes the driver is started, but Selenium isn't able to connect to it. You can often find out more by looking at the execution log:
+The important message is `Cannnot start the driver service on http://localhost:60540/`. But that message is not always completely accurate, as sometimes the driver is started, but Selenium isn't able to connect to it. You can often find out more by looking at the execution log:
 ![Log Forbidden 403](images/LogForbidden403.png)
 
 In this case, the most likely cause is a proxy issue. E.g. if you are using a proxy but haven't made an exception for `localhost` and `127.0.0.1`, it's likely you will get this issue.
