@@ -18,6 +18,8 @@ Remediation for that is downloading the driver and putting it in a folder that i
 Another problem can be that the driver and the browser do not have the same version. Then you will see something like this:
 ![Exception Version Error](images/ExceptionVersionError.png)
 
+Here the key message is `This version of ChromeDriver only supports Chrome version 96. Current browser version is 95.0.4638.54 with binary path C:\Program Files\GoogleChrome\Application\Chrome.exe`.
+
 Remediation there is checking the version of the browser, and downloading the version of the browser driver that corresponds to that.
 
 You might also see that the driver cannot be started:
