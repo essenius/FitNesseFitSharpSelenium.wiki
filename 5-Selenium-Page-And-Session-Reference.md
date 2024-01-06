@@ -286,6 +286,13 @@ Example(s):|`\| set window size \| 1024 x 768 \|`<br/>`\| show \| window size \|
 
 ## Session Inquiry
 
+||Config
+--|:--
+Description:|Return a configuration value
+In:|the key
+Out:|the associated value
+Example(s):|`\| show \| config \| InternetExplorer.IgnoreProtectedModeSettings \|`
+
 ||Current Window Name
 --|:--
 Description:|Return the internal name (handle) of the current browser window. This can be used later in a `Select Window` command.
