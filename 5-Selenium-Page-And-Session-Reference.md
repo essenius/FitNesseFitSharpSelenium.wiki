@@ -12,7 +12,8 @@ Example(s):|`\| close page \|`
 ||Press Key Code
 --|:--
 Description:|Press a key on an Android via a keycode (number or field name). Returns false if not run on an Android or the keycode is not recognized
-In:|key code	Success? (true/false)
+In:|key code
+Out:|Success? (true/false)
 Example(s):|`\| press key code \| home \|`
 
 ||Reload Page
